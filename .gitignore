@@ -1,0 +1,33 @@
+# Local secrets & environment configuration
+config.php
+.env
+.env.*
+
+# Logs & temporary scripts
+logs/*
+!logs/.gitkeep
+scratch/
+
+# User-uploaded documents & complaint photos (privacy/PII)
+uploads/*
+uploads/complaints/
+uploads/profiles/
+
+# Keep static welfare scheme banner images
+!uploads/jjm.jpg
+!uploads/mgnrega_poster.jpg
+!uploads/mgnrega_work.jpg
+!uploads/pds.jpg
+!uploads/pmay.jpg
+!uploads/pmuy.jpg
+!uploads/sbm.jpg
+!uploads/scheme_default.jpg
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log
