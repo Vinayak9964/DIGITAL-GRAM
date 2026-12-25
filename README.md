@@ -2,6 +2,9 @@
 
 **D-GRAM (DGPMS)** is a web-based PHP and MySQL application built to digitize Gram Panchayat services and rural local governance workflows. It provides dedicated portals for **Citizens**, **Employees**, and **Admins** to manage service applications, taxes, complaints, welfare schemes, feedback, and reporting from a single platform.
 
+- **Live Showcase Preview (Vercel):** https://digital-gram.vercel.app/ *(static preview served from `public/`)*
+- **Full Interactive Backend:** Runs on **PHP 8.2 + MySQL** via Docker (Railway/Render), InfinityFree, or local XAMPP.
+
 ---
 
 ## Key Features
@@ -75,13 +78,26 @@
    - `migrate_tax_v3.php`
    - `setup_security_columns.php`
 
-5. **Configure Razorpay keys** (optional, required for Razorpay payments):
+5. **Configure database & Razorpay keys**:
    - Copy `config.example.php` to `config.php`.
-   - Fill in your own `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET`.
+   - Update `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME` (defaults match local XAMPP) and your `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET`.
    - `config.php` is gitignored so credentials are never committed.
 
 6. **Open the app**:
    - Visit `http://localhost/DIGITAL-GRAM/` (or `http://localhost/project/` depending on your folder name).
+
+### Cloud Deployment (Full PHP + MySQL via Docker)
+
+This repo includes a `Dockerfile` (PHP 8.2 + Apache with `mysqli` and `gd`) for **Railway** or **Render**:
+
+1. Connect the GitHub repository (`Vinayak9964/DIGITAL-GRAM`) to your Railway or Render project (it will detect `Dockerfile` automatically).
+2. Provision a **MySQL** database service and import `dgpms.sql`.
+3. Set these environment variables on the PHP service:
+   - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`
+   - `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` *(optional, for Razorpay payments)*
+4. Run the migration scripts once in the browser if needed, then remove them from production.
+
+> **Why isn't the full PHP app running on Vercel?** Vercel does not execute PHP or host MySQL databases natively. `vercel.json` serves only the static project showcase inside `public/` so visitors get a live preview without downloading raw `.php` files.
 
 ---
 
@@ -117,4 +133,4 @@ DIGITAL-GRAM/
 
 For full database schema details, migration history, development timeline, and known issues/security hardening items, see [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md).
 
-> **Note for local testing:** This project is an academic/local XAMPP build. Before deploying to production, review the security items in [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md#8-known-issues--recommended-improvements) (standardizing password hashing to `password_hash()`, adding `require_once 'includes/tax_functions.php'` in `manage_applications.php`, restricting self-registration roles, switching queries to prepared statements, and removing utility/migration scripts from the web root).
+> **Note for local testing:** This project is an academic/local XAMPP build. Before deploying to production, review the security items in [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md#8-known-issues--recommended-improvements) (standardizing password hashing to `password_hash()`, restricting self-registration roles, switching queries to prepared statements, and removing utility/migration scripts from the web root).

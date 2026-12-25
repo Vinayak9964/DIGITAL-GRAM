@@ -197,7 +197,7 @@ Additional columns and enum updates added via migration scripts or lazy `ALTER T
 
 The following items were identified during codebase review and are recommended for future cleanup before any production deployment:
 
-1. **Missing include in `manage_applications.php`**: Calls `calculateTax()` when an application is approved, but does not `require_once 'includes/tax_functions.php'`. Add the include to prevent a fatal undefined-function error on approval.
+1. **~~Missing include in `manage_applications.php`~~ (Fixed)**: Added `require_once 'includes/tax_functions.php';` so `calculateTax()` works when an application is approved.
 2. **Password hashing inconsistency**: `login.php`, `register.php`, and `forgot_password.php` use `password_hash()` / `password_verify()`, whereas `dgpms.sql` seed data, `manage_users.php`, and `reset_password.php` use `MD5()`. Standardize all paths on `password_hash()` / `password_verify()`.
 3. **Payment credentials setup**: Razorpay API keys are loaded from a gitignored `config.php` (copied from `config.example.php`). Rotate any previously exposed test keys if needed and use environment variables in production.
 4. **Open role selection on signup**: `register.php` allows any public visitor to register with the `admin` or `employee` role. Restrict self-registration to `citizen` and create staff accounts only via `manage_users.php`.

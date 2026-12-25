@@ -1,0 +1,13 @@
+.git
+.gitignore
+config.php
+.env
+.env.*
+scratch/
+logs/*.log
+public/
+vercel.json
+Dockerfile
+.dockerignore
+README.md
+PROJECT_DOCUMENTATION.md
