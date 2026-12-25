@@ -2,8 +2,8 @@
 
 **D-GRAM (DGPMS)** is a web-based PHP and MySQL application built to digitize Gram Panchayat services and rural local governance workflows. It provides dedicated portals for **Citizens**, **Employees**, and **Admins** to manage service applications, taxes, complaints, welfare schemes, feedback, and reporting from a single platform.
 
-- **Live Showcase Preview (Vercel):** https://digital-gram.vercel.app/ *(static preview served from `public/`)*
-- **Full Interactive Backend:** Runs on **PHP 8.2 + MySQL** via Docker (Railway/Render), InfinityFree, or local XAMPP.
+- **Live Homepage Preview (Vercel):** https://digital-gram.vercel.app/ *(serves the exact D-GRAM homepage from `public/`; login/database require PHP + MySQL)*
+- **Full Interactive Backend (Free):** Runs on **PHP + MySQL** on **InfinityFree** (free hosting) or locally via **XAMPP**. (A `Dockerfile` is also included for Railway/Render.)
 
 ---
 
